@@ -1,0 +1,21 @@
+{
+  "name": "hologram-lab",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Scan an object, get a hologram",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "build:win": "bash scripts/build-win.sh",
+    "start": "electron app"
+  },
+  "devDependencies": {
+    "electron": "33.2.0"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.0.16",
+    "@fontsource/jetbrains-mono": "5.0.19",
+    "@mediapipe/tasks-vision": "0.10.18",
+    "onnxruntime-web": "1.17.3",
+    "three": "0.170.0"
+  }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hologram Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/vendor/ort/ort.all.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="stage"></canvas>
+
+  <!-- viewport frame ticks -->
+  <div class="frame">
+    <i class="t tl"></i><i class="t tr"></i><i class="t bl"></i><i class="t br"></i>
+  </div>
+
+  <div id="hud">
+    <header class="top">
+      <div class="brand">
+        <span class="mark"></span>
+        <span class="word">HOLOGRAM</span>
+        <span class="rule"></span>
+        <span class="sub">LAB</span>
+      </div>
+      <div class="stats">
+        <span class="st"><em>CAM</em><b id="camLabel">—</b></span>
+        <span class="st"><em>HANDS</em><b id="handLabel">OFF</b></span>
+        <span class="st"><em>RENDER</em><b id="fpsLabel">—</b><i>FPS</i></span>
+        <span class="st"><em>PATH</em><b id="pathLabel">—</b></span>
+      </div>
+      <div class="winctl">
+        <button id="winMin" title="Minimise">&#8212;</button>
+        <button id="winMax" title="Maximise">&#9723;</button>
+        <button id="winClose" title="Close">&#10005;</button>
+      </div>
+    </header>
+
+    <aside class="rail">
+      <div class="rail-head">SUBJECTS</div>
+      <div class="rail-list" id="railList"></div>
+      <div class="rail-empty" id="railEmpty">NO SUBJECTS YET</div>
+    </aside>
+
+    <div class="chip" id="chip"><span></span>EXPLODED</div>
+
+    <div class="readout" id="readout">
+      <div class="ro-head" id="rName">NO SUBJECT</div>
+      <div class="ro-row"><em>STATE</em><b id="rState">STANDBY</b></div>
+      <div class="ro-row"><em>POINTS</em><b id="rPoints">—</b></div>
+      <div class="ro-row"><em>LAYERS</em><b id="rLayers">—</b></div>
+      <div class="ro-row"><em>SIZE</em><b id="rSize">—</b></div>
+      <div class="ro-row"><em>SOURCE</em><b id="rSource">—</b></div>
+    </div>
+
+    <footer class="dock">
+      <button id="btnScan" class="btn primary">
+        <span class="lbl">SCAN</span><span class="kbd">SPACE</span>
+      </button>
+      <button id="btnUpload" class="btn"><span class="lbl">UPLOAD</span><span class="kbd">U</span></button>
+      <button id="btnCam" class="btn"><span class="lbl">CAMERA</span><span class="kbd">C</span></button>
+      <button id="btnStream" class="btn"><span class="lbl">STREAM</span><span class="kbd">S</span></button>
+      <button id="btnHand" class="btn"><span class="lbl">HANDS</span><span class="kbd">H</span></button>
+    </footer>
+
+    <div class="hint" id="hint">DRAG ROTATE &nbsp;·&nbsp; SCROLL SCALE &nbsp;·&nbsp; F EXPLODE &nbsp;·&nbsp; R RESET</div>
+    <div class="toast" id="toast"></div>
+
+    <div class="popover" id="camMenu"></div>
+    <div class="popover streampane" id="streamPane">
+      <div class="pp-head">CAMERA STREAM URL</div>
+      <input id="streamUrl" spellcheck="false" placeholder="http://192.168.1.7:4747/video">
+      <div class="pp-note">DroidCam / IP camera MJPEG stream. Leave empty to use the device list.</div>
+      <div class="pp-actions">
+        <button id="streamGo" class="btn small primary"><span class="lbl">CONNECT</span></button>
+        <button id="streamCancel" class="btn small"><span class="lbl">CANCEL</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- capture overlay -->
+  <div class="capture hidden" id="capture">
+    <div class="cap-top">
+      <span class="cap-tag"><i class="dot"></i>SCAN MODE</span>
+      <span class="cap-dev" id="capDev">—</span>
+    </div>
+    <div class="cap-stage">
+      <video id="capVideo" playsinline muted></video>
+      <img id="capImg" alt="">
+      <div class="cap-brk"><i></i><i></i><i></i><i></i></div>
+      <div class="cap-reticle"><span></span></div>
+      <div class="cap-msg" id="capStatus"></div>
+    </div>
+    <div class="cap-bar">
+      <span class="cap-hint">HOLD THE OBJECT IN FRAME &nbsp;·&nbsp; PRESS ONCE TO CAPTURE</span>
+      <span class="cap-keys"><b>SPACE</b> CAPTURE &nbsp; <b>ESC</b> CANCEL</span>
+    </div>
+  </div>
+
+  <!-- analyse overlay -->
+  <div class="analyse hidden" id="analyse">
+    <div class="an-box">
+      <div class="an-label" id="anLabel">SEGMENTING SUBJECT</div>
+      <div class="an-bar"><i id="anBar"></i></div>
+      <div class="an-sub" id="anSub">—</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
